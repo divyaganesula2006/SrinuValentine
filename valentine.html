@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love Story 💖</title>
+<style>
+body{
+  margin:0; padding:0;
+  font-family:sans-serif;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ffd6e8,#ffc0cb,#ffb6c1);
+  color:white;
+  text-align:center;
+  transition:1s;
+}
+
+/* NIGHT MODE */
+body.night{
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+}
+
+/* CLOUDS */
+.cloud{
+  position:absolute;
+  width:200px; height:60px;
+  background:white;
+  border-radius:50px;
+  opacity:0.5;
+  filter:blur(8px);
+  animation:moveClouds 60s linear infinite;
+}
+.cloud:nth-child(1){top:20%; left:-250px; animation-duration:50s;}
+.cloud:nth-child(2){top:40%; left:-300px; animation-duration:70s;}
+.cloud:nth-child(3){top:60%; left:-200px; animation-duration:90s;}
+@keyframes moveClouds{0%{transform:translateX(0);}100%{transform:translateX(150vw);}}
+
+/* STARS */
+#starContainer{
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  pointer-events:none; display:none;
+}
+.star{
+  position:absolute;
+  color:white;
+  font-size:14px;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{0%{opacity:0.3; transform:scale(1);}100%{opacity:1; transform:scale(1.4);}}
+
+/* ENVELOPE */
+#envelope{
+  position:fixed;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  width:150px; height:100px;
+  background:#ff1493;
+  border-radius:10px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff69b4;
+}
+#flap{
+  position:absolute; top:0; left:0; width:0; height:0;
+  border-left:75px solid transparent;
+  border-right:75px solid transparent;
+  border-bottom:50px solid #ff1493;
+  transition:0.5s;
+}
+#flap.open{
+  transform: rotateX(180deg);
+  border-bottom-color: #ffc0cb;
+}
+
+/* QUESTION BOX */
+#questionBox{
+  font-size:28px;
+  margin-top:20vh;
+  display:none;
+}
+#buttons button{
+  padding:12px 25px;
+  margin:15px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  background:linear-gradient(90deg,#ff69b4,#ff1493);
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff9ecb;
+  transition:0.3s;
+}
+#buttons button:hover{transform:scale(1.1); box-shadow:0 0 30px #ff1493;}
+#message{font-size:24px; margin-top:20px; color:#fff;}
+
+/* FINAL HEARTBEAT SRINU BAVA */
+#glowName{
+  position:fixed; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  font-size:60px; font-weight:bold; color:#ff69b4;
+  text-shadow:0 0 10px #ff1493,0 0 20px #ff69b4,0 0 40px #ff1493;
+  pointer-events:none;
+  animation:heartbeat 1.2s infinite;
+  display:none;
+}
+@keyframes heartbeat{
+  0%,100%{transform:translate(-50%,-50%) scale(1);}
+  25%,60%{transform:translate(-50%,-50%) scale(1.08);}
+}
+
+/* SPARKLES */
+#sparkleContainer{position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none;}
+.sparkle{position:absolute; font-size:18px; animation:sparkleAnim 2s linear forwards;}
+@keyframes sparkleAnim{0%{opacity:1; transform:translateY(0) scale(1);}100%{opacity:0; transform:translateY(-40px) scale(1.5);}}
+
+/* CONFETTI */
+.confetti{
+  position:absolute;
+  width:10px; height:10px;
+  background:linear-gradient(45deg,#ff69b4,#ff1493);
+  animation:confettiFall 3s linear forwards;
+}
+@keyframes confettiFall{0%{top:-10px;}100%{top:100vh;}}
+
+/* FINAL FULLSCREEN I LOVE YOU */
+#finalLove{
+  display:none;
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:linear-gradient(135deg,#ff1493,#ff69b4);
+  color:white;
+  font-size:80px;
+  font-weight:bold;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-shadow:0 0 20px #fff,0 0 50px #ff69b4;
+  z-index:1000;
+}
+</style>
+</head>
+<body>
+
+<!-- Clouds -->
+<div class="cloud"></div>
+<div class="cloud"></div>
+<div class="cloud"></div>
+
+<!-- Envelope -->
+<div id="envelope">
+  <div id="flap"></div>
+</div>
+
+<!-- Questions -->
+<div id="questionBox"></div>
+<div id="buttons"></div>
+<div id="message"></div>
+
+<!-- Sparkles & Heart -->
+<div id="glowName">Srinu Bava 💖</div>
+<div id="sparkleContainer"></div>
+
+<!-- Stars -->
+<div id="starContainer"></div>
+
+<!-- Final I LOVE YOU -->
+<div id="finalLove">I LOVE YOU 💋</div>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let step=0;
+
+// ENVELOPE CLICK
+document.getElementById("envelope").onclick=function(){
+  document.getElementById("flap").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("envelope").style.display="none";
+    showQuestion1();
+  },800);
+}
+
+// QUESTIONS FLOW
+function showQuestion1(){
+  step=1;
+  document.getElementById("questionBox").style.display="block";
+  document.getElementById("questionBox").innerText="1) Do you love me? 💖";
+  document.getElementById("buttons").innerHTML=`<button onclick="answer1('Yes')">Yes 💕</button>`;
+  document.getElementById("message").innerText="";
+}
+
+function answer1(ans){
+  if(step===1 && ans==='Yes'){
+    document.getElementById("message").innerText="Oops I love you too Bava 😏💖";
+    setTimeout(showQuestion2,1500);
+  }
+}
+
+function showQuestion2(){
+  step=2;
+  document.getElementById("questionBox").innerText="2) Are you happy with this small presentation?";
+  document.getElementById("buttons").innerHTML=`<button onclick="answer2('Yes')">Yes 💕</button>`;
+  document.getElementById("message").innerText="";
+}
+
+function answer2(ans){
+  if(step===2 && ans==='Yes'){
+    document.getElementById("message").innerText="Yay 😍";
+    setTimeout(showQuestion3,1000);
+  }
+}
+
+function showQuestion3(){
+  step=3;
+  document.getElementById("questionBox").innerText="3) When is our 1st meet?";
+  document.getElementById("buttons").innerHTML=`<button onclick="answer3('Sep 25/2025')">Sep 25/2025</button>
+  <button onclick="answer3('Wrong')">Other</button>`;
+  document.getElementById("message").innerText="";
+}
+
+function answer3(ans){
+  if(step===3){
+    if(ans==='Sep 25/2025'){
+      document.getElementById("message").innerText="Correct 😍💖";
+      setTimeout(showQuestion4,1000);
+    }else{
+      document.getElementById("message").innerText="😡 I don't talk with you anymore!";
+    }
+  }
+}
+
+function showQuestion4(){
+  step=4;
+  document.getElementById("questionBox").innerText="4) Promise me to stay till last?";
+  document.getElementById("buttons").innerHTML=`<button onclick="answer4('Yes')">Yes 💕</button>`;
+  document.getElementById("message").innerText="";
+}
+
+function answer4(ans){
+  if(step===4 && ans==='Yes'){
+    document.getElementById("message").innerText="You owned me 🙈😻";
+    setTimeout(showQuestion5,1500);
+  }
+}
+
+function showQuestion5(){
+  step=5;
+  document.getElementById("questionBox").innerText="5) Will you be my Valentine?";
+  document.getElementById("buttons").innerHTML=`<button onclick="finalScene()">YES 💕</button>`;
+  document.getElementById("message").innerText="";
+}
+
+// FINAL SCENE
+function finalScene(){
+  document.getElementById("questionBox").style.display="none";
+  document.getElementById("buttons").style.display="none";
+  document.getElementById("message").style.display="none";
+
+  // Srinu Bava heartbeat
+  let glow=document.getElementById("glowName");
+  glow.style.display="block";
+
+  // Sparkles
+  let sparkleContainer=document.getElementById("sparkleContainer");
+  setInterval(()=>{
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.innerHTML="✨";
+    s.style.left=(window.innerWidth/2 + (Math.random()*200-100))+"px";
+    s.style.top=(window.innerHeight/2 + (Math.random()*200-100))+"px";
+    sparkleContainer.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  },300);
+
+  // Confetti
+  for(let i=0;i<50;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+
+  // Clouds opacity
+  document.querySelectorAll(".cloud").forEach(c=>c.style.opacity="0.3");
+
+  // Music
+  let music=document.getElementById("bgMusic");
+  music.volume=0.3;
+  music.play();
+
+  // Stars + Night
+  document.body.classList.add("night");
+  let stars=document.getElementById("starContainer");
+  stars.style.display="block";
+  for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.innerHTML="✨";
+    star.style.left=Math.random()*100+"vw";
+    star.style.top=Math.random()*100+"vh";
+    stars.appendChild(star);
+  }
+
+  // Floating hearts
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.innerHTML="💖";
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.top="100vh";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    heart.style.opacity=0.8;
+    heart.style.transform="rotate("+Math.random()*360+"deg)";
+    heart.style.pointerEvents="none";
+    document.body.appendChild(heart);
+
+    let pos=100;
+    let id=setInterval(()=>{
+      pos -= 1 + Math.random()*2;
+      heart.style.top=pos+"vh";
+      heart.style.opacity-=0.005;
+      if(pos<0){ clearInterval(id); heart.remove(); }
+    },15);
+  },200);
+
+  // Final I LOVE YOU 💋 after 5s
+  setTimeout(()=>{
+    glow.style.display="none";
+    sparkleContainer.style.display="none";
+    document.getElementById("finalLove").style.display="flex";
+  },5000);
+}
+</script>
+</body>
+  </html>
